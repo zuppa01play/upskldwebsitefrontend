@@ -219,8 +219,6 @@ const HomeTrackPage = ({ activeIndex = 0 }) => {
             </Reveal>
           ))}
         </div>
-
-        {/* Enroll CTA */}
    
 
       </div>
