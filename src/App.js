@@ -9,6 +9,7 @@ import EnquirePage from "./POPUP/EnquirePage/EnquirePage";
 import PopupVideo from "./POPUP/PopupVideo/PopupVideo";
 import FooterPage from "./HeadFootPage/FooterPage/FooterPage";
 import HomeAiReplace from "./Components/HomeAiReplace/HomeAiReplace";
+import CourseDetailsPage from "./Components/HomeAiReplace/CourseDetailsPage";
 import HomeHelpingPeople from "./Components/HomeHelpingPeople/HomeHelpingPeople";
 import HomeFaqPage from "./Components/HomeFaqPage/HomeFaqPage";
 import AboutPage from "./Pages/AboutPage/AboutPage"; // path unga folder structure-ku match pannunga
@@ -39,7 +40,7 @@ function HomeContent({ activeIndex }) {
       <HomePhilosophyPage />
       <HomeAiPage activeIndex={activeIndex} />
       <br />
-      <HomeAiReplace activeIndex={activeIndex} />
+      <HomeAiReplace />
       <br />
       <HomeReviewPage activeIndex={activeIndex} />
       <HomeHelpingPeople activeIndex={activeIndex} />
@@ -54,7 +55,8 @@ function App() {
 
   // lowercase + trailing slash remove ("/bootcamp/" kooda match aaganum)
   const currentPath = pathname.toLowerCase().replace(/\/+$/, "") || "/";
-  const hidePopupVideo = POPUP_VIDEO_HIDDEN_PATHS.includes(currentPath);
+  const isCourseDetails = currentPath.startsWith("/courses/");
+  const hidePopupVideo = POPUP_VIDEO_HIDDEN_PATHS.includes(currentPath) || isCourseDetails;
 
   return (
     <div>
@@ -64,6 +66,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomeContent activeIndex={activeIndex} />} />
         <Route path="/aboutus" element={<AboutPage />} />
+        <Route path="/courses/:courseId" element={<CourseDetailsPage />} />
         <Route path="/bootcamp" element={<BootCamp />} />
            <Route path="/bootcamp_admin" element={<BootCampAdmin />} />
         <Route path="/privacypolicy" element={<PrivacyPolicy />} />

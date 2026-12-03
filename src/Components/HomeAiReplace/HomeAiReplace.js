@@ -1,252 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import "./HomeAiReplace.css";
-import { openBookingModal } from "../Openbookingmodal";
-
-/* ---------- Icons ---------- */
-
-const ClockIcon = ({ size = 14 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 7v5l3 2" />
-  </svg>
-);
-
-const CheckIcon = () => (
-  <svg
-    width="15"
-    height="15"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="9" />
-    <path d="M8 12.5l3 3 5-6" />
-  </svg>
-);
-
-const ArrowIcon = () => (
-  <svg
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-);
-
-/* ---------- Content ---------- */
-
-const modes = {
-  self: {
-    label: "Self-paced",
-    description: "Recorded lessons, templates and checklists — learn whenever your business is quiet.",
-  },
-  guided: {
-    label: "Guided",
-    description: "Live sessions with an Upskld trainer and a small group of business owners.",
-  },
-};
-
-const smallBusinessCourses = [
-  {
-    id: "basics",
-    tag: "Level 1 · Starter",
-    featured: true,
-    title: "AI basics for your business",
-    duration: "1 Week",
-    points: [
-      "Basic prompting",
-      "The 5 levels of AI, from AI User to Decision Architect",
-      "Which tool to use for what in a business like yours",
-    ],
-    price: "499",
-    open: false,
-    k: -14,
-  },
-  {
-    id: "sales",
-    tag: "Track · Sales",
-    title: "Sales automation",
-    duration: "2 Week",
-    points: [
-      "Capture leads from WhatsApp, calls and social media",
-      "Automatic follow-ups by email / WhatsApp",
-      "Lead scoring and nurturing",
-    ],
-    price: "4999",
-    open: false,
-    k: -28,
-  },
-  {
-    id: "marketing",
-    tag: "Track · Marketing",
-    title: "Marketing automation",
-    duration: "2 Week",
-    points: ["Plan and schedule a month of posts", "Product captions and creatives", "Campaign management"],
-    price: "4999",
-    open: false,
-    k: -14,
-  },
-  {
-    id: "finance",
-    tag: "Track · Finance",
-    title: "Finance automation",
-    duration: "2 Week",
-    points: ["Invoices and payment reminders", "Expense tracking and simple reports", "Cash-flow tracking and forecasting"],
-    price: "4999",
-    open: false,
-    k: -22,
-  },
-  {
-    id: "complete",
-    tag: "Level 4 · Complete",
-    title: "End-to-end automation",
-    duration: "1 Month",
-    points: [
-      "Sales, marketing and finance connected",
-      "Build your own automation stack",
-      "Guided reviews of your setup",
-    ],
-    price: "9999",
-    open: false,
-    k: -34,
-  },
-];
-
-const professionalCourses = [
-  {
-    id: "pro_basics",
-    tag: "Level 1 · Starter",
-    featured: true,
-    title: "AI basics for work",
-    duration: "1 hour",
-    points: ["Basic prompting for everyday tasks", "The 5 levels of AI", "Which tool to use for what"],
-    price: "499",
-    open: false,
-    k: -14,
-  },
-  {
-    id: "pro_role",
-    tag: "Level 2 · AI Task Builder",
-    title: "Role-based AI: Sales, Finance, Marketing, Strategy",
-    duration: "4–6 weeks · 2–3 hrs a week",
-    points: [
-      "Prospect research & outreach",
-      "MIS reporting & cash-flow tracking",
-      "Campaigns & competitive analysis",
-    ],
-    price: "4999",
-    open: false,
-    k: -28,
-  },
-  {
-    id: "pro_workflow",
-    tag: "Level 3 · AI Workflow Builder",
-    title: "Workflow automation",
-    duration: "4–6 weeks · 2–3 hrs a week",
-    points: ["Reusable prompts", "Desktop automation", "Connect multiple tools into one workflow"],
-    price: "4999",
-    open: false,
-    k: -14,
-  },
-  {
-    id: "pro_agentic",
-    tag: "Level 4 · AI Automator",
-    title: "Agentic AI builder",
-    duration: "4–6 weeks · 2–3 hrs a week",
-    points: ["Set it up once — it keeps running", "Build your own agents", "Certificate"],
-    price: "4999",
-    open: false,
-    k: -22,
-  },
-];
-
-const studentCourses = [
-  {
-    id: "stu_basics",
-    tag: "Level 1 · Starter",
-    featured: true,
-    title: "AI basics for students",
-    duration: "1 hour",
-    points: ["Basic prompting", "The 5 levels of AI", "Which tool to use for what"],
-    price: "499",
-    open: false,
-    k: -14,
-  },
-  {
-    id: "stu_job",
-    tag: "Level 2",
-    title: "AI for job readiness",
-    duration: "4–6 weeks · 2–3 hrs/week",
-    points: ["Interviews", "Reports & presentations", "Reusable prompts"],
-    price: "4999",
-    open: false,
-    k: -28,
-  },
-  {
-    id: "stu_data",
-    tag: "Level 3",
-    title: "Data analytics & prompting",
-    duration: "4–6 weeks · 2–3 hrs/week",
-    points: ["Plain-language analysis", "Prompting that avoids wrong information", "Certificate"],
-    price: "4999",
-    open: false,
-    k: -14,
-  },
-  // {
-  //   id: "stu_bootcamp",
-  //   tag: "Level 4",
-  //   title: "[Bootcamp + placement support]",
-  //   duration: "[Duration]",
-  //   points: ["[Module]", "[Module]", "[Placement support]"],
-  //   price: "4999",
-  //   open: false,
-  //   k: -22,
-  // },
-];
-
-/* Order MUST match navLinks in HeaderPage (0 small business · 1 professionals · 2 students)
-   hideEnroll: true  -> andha audience la "Enrollment Open" badge + Enroll button kaattaadhu
-   showBookCta: true -> cards ku keezha oru "Book a free session" button kaattum */
-const audiences = [
-  {
-    id: "small",
-    title: "Sales. Marketing. Finance. Start small, go end-to-end.",
-    courses: smallBusinessCourses,
-    hideEnroll: true,
-    showBookCta: true,
-  },
-  {
-    id: "professionals",
-    title: "Stop Doing Manual Work. Build Fully Automated Workflows.",
-    courses: professionalCourses,
-  },
-  {
-    id: "students",
-    title: "From curious to job-ready, step by step.",
-    courses: studentCourses,
-  },
-];
+import courses from "./courseData";
 
 /* decorative shapes for the parallax background.
    k = how far the shape travels as you scroll (px). Negative moves the other way. */
@@ -264,10 +19,7 @@ const shapes = [
 
 /* ---------- Page ---------- */
 
-const HomeAiReplace = ({ activeIndex = 0 }) => {
-  const audience = audiences[activeIndex] || audiences[0];
-  const courses = audience.courses;
-  const [mode] = useState("self");
+const HomeAiReplace = () => {
   const [inView, setInView] = useState(false);
   const sectionRef = useRef(null);
 
@@ -370,96 +122,53 @@ const HomeAiReplace = ({ activeIndex = 0 }) => {
         {/* ---------- Header ---------- */}
         <div className="home_course_ho_pg_head">
           <span className="home_course_ho_pg_eyebrow">Courses we offer</span>
-          <h2 key={audience.id} className="home_course_ho_pg_title home_course_ho_pg_title_swap">
-            {audience.title}
+          <h2 className="home_course_ho_pg_title">
+            Explore our AI courses
           </h2>
-
-          <p key={mode} className="home_course_ho_pg_desc">
-            {modes[mode].description}
+          <p className="home_course_ho_pg_desc">
+            Open a course to compare levels and pricing.
           </p>
         </div>
 
         {/* ---------- Cards ---------- */}
-        <div
-          key={`${audience.id}-${mode}`}
-          className={`home_course_ho_pg_grid ${
-            courses.length === 4 ? "home_course_ho_pg_grid_four" : ""
-          }`}
-        >
-          {courses.map((course, index) => (
-            <div
-              key={course.id}
-              className="home_course_ho_pg_cell"
-              style={{ "--i": index, "--k": course.k }}
-            >
-              <article
-                className={`home_course_ho_pg_card ${
-                  course.featured ? "home_course_ho_pg_card_featured" : ""
-                }`}
+        <div className="home_course_ho_pg_grid">
+          {courses.map((course, index) => {
+            const levels = course.tiers
+              .filter((tier) => tier.name !== "Guided cohort")
+              .map((tier) => tier.name)
+              .join(" + ");
+
+            return (
+              <div
+                key={course.id}
+                className="home_course_ho_pg_cell"
+                style={{ "--i": index, "--k": course.k }}
               >
-                {course.featured && <span className="home_course_ho_pg_badge">Start here</span>}
-
-                <span className="home_course_ho_pg_tag">{course.tag}</span>
-
-                <h3 className="home_course_ho_pg_card_title">{course.title}</h3>
-
-                <p className="home_course_ho_pg_duration">
-                  <ClockIcon />
-                  <span>{course.duration}</span>
-                </p>
-
-                <ul className="home_course_ho_pg_points">
-                  {course.points.map((point) => (
-                    <li key={point} className="home_course_ho_pg_point">
-                      <span className="home_course_ho_pg_point_icon">
-                        <CheckIcon />
+                <Link
+                  className="home_course_ho_pg_card_link"
+                  to={`/courses/${course.id}`}
+                  aria-label={`View details for ${course.title}`}
+                >
+                  <article className="home_course_ho_pg_card">
+                    <div className="home_course_ho_pg_card_top">
+                      <span className="home_course_ho_pg_card_number">
+                        {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Small Business la "Enrollment Open" + Enroll button illa */}
-                {!audience.hideEnroll && !course.open && (
-                  <span className="home_course_ho_pg_status">
-                    <ClockIcon size={13} />
-                    Enrollment Open
-                  </span>
-                )}
-
-                {!audience.hideEnroll && (
-                  <div className="home_course_ho_pg_footer">
-                    <span className="home_course_ho_pg_price">
-                      {/* ₹ {course.price} + GST */}
-                    </span>
-                    <button
-                      type="button"
-                      className="home_course_ho_pg_enroll"
-                      disabled={!course.open}
-                      onClick={openBookingModal}
-                    >
-                      Enroll
-                    </button>
-                  </div>
-                )}
-              </article>
-            </div>
-          ))}
+                      <span className="home_course_ho_pg_card_arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </div>
+                    <span className="home_course_ho_pg_card_levels">{levels}</span>
+                    <h3 className="home_course_ho_pg_card_title">{course.title}</h3>
+                    <p className="home_course_ho_pg_card_description">
+                      {course.blurb || course.description}
+                    </p>
+                  </article>
+                </Link>
+              </div>
+            );
+          })}
         </div>
-
-        {/* ---------- Book a free session (Small Business mattum) ---------- */}
-        {audience.showBookCta && (
-          <div className="home_course_ho_pg_cta" key={`cta-${audience.id}`}>
-            <button
-              type="button"
-              className="home_course_ho_pg_cta_btn"
-              onClick={openBookingModal}
-            >
-              <span>Book a free session</span>
-              <ArrowIcon />
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );

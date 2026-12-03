@@ -5,7 +5,19 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
 
 const BUILD = 'build';
-const ROUTES = ['/', '/aboutus', '/privacypolicy', '/termsandconditions'];
+const ROUTES = [
+  '/',
+  '/aboutus',
+  '/privacypolicy',
+  '/termsandconditions',
+  '/courses/data-analytics',
+  '/courses/sales',
+  '/courses/finance',
+  '/courses/hr',
+  '/courses/seniors',
+  '/courses/one-person-enterprise',
+  '/courses/sustainability',
+];
 
 const indexHtml = readFileSync(join(BUILD, 'index.html'));
 
