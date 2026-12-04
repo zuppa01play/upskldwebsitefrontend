@@ -4,9 +4,9 @@ import { Helmet } from "react-helmet-async";
 import "./BootCampAdmin.css";
 
 // localhost-la irundha local backend, production-la same domain (/api)
-const API_BASE = 
-  process.env.REACT_APP_API_URL ||
-  (window.location.hostname === "localhost" ? "http://localhost:4002" : "");
+const API_BASE = "http://localhost:4002";
+  // process.env.REACT_APP_API_URL ||
+  // (window.location.hostname === "localhost" ? "http://localhost:4002" : "");
 
 const TOKEN_KEY = "bootcampAdminToken";
 
@@ -313,9 +313,19 @@ const BootCampAdmin = () => {
 
             <div className="bootcamp_admin_pg_table_wrap">
               <table className="bootcamp_admin_pg_table">
+                <colgroup>
+                  <col className="bootcamp_admin_pg_col_sno" />
+                  <col className="bootcamp_admin_pg_col_name" />
+                  <col className="bootcamp_admin_pg_col_email" />
+                  <col className="bootcamp_admin_pg_col_phone" />
+                  <col className="bootcamp_admin_pg_col_type" />
+                  <col className="bootcamp_admin_pg_col_org" />
+                  <col className="bootcamp_admin_pg_col_pay" />
+                  <col className="bootcamp_admin_pg_col_date" />
+                </colgroup>
                 <thead>
                   <tr>
-                    <th scope="col">#</th>
+                    <th scope="col">S.no</th>
                     <th scope="col">Full name</th>
                     <th scope="col">Email</th>
                     <th scope="col">Phone</th>
@@ -328,13 +338,13 @@ const BootCampAdmin = () => {
                 <tbody>
                   {visibleRows.map((row, index) => (
                     <tr key={row.id}>
-                      <td>{index + 1}</td>
-                      <td>{row.fullName}</td>
-                      <td>{row.email}</td>
-                      <td>{row.phone}</td>
-                      <td>{CATEGORY_LABEL[row.category] || "-"}</td>
-                      <td>{row.organization || "-"}</td>
-                      <td>
+                      <td data-label="S.no">{index + 1}</td>
+                      <td data-label="Full name">{row.fullName}</td>
+                      <td data-label="Email">{row.email}</td>
+                      <td data-label="Phone">{row.phone}</td>
+                      <td data-label="Type">{CATEGORY_LABEL[row.category] || "-"}</td>
+                      <td data-label="College / Company">{row.organization || "-"}</td>
+                      <td data-label="Payment">
                         {row.payment ? (
                           <span
                             className="bootcamp_admin_pg_badge bootcamp_admin_pg_badge_paid"
@@ -348,7 +358,7 @@ const BootCampAdmin = () => {
                           </span>
                         )}
                       </td>
-                      <td>{formatDate(row.createdAt)}</td>
+                      <td data-label="Registered">{formatDate(row.createdAt)}</td>
                     </tr>
                   ))}
                   {!loading && visibleRows.length === 0 && (
