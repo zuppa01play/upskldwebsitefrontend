@@ -970,6 +970,14 @@
   color: #0f0a2a;
 }
 
+.bootcamp_pg_mentor_video_progress {
+  margin: -4px 0 0;
+  color: #5d5978;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .bootcamp_pg_mentor_video_panel .bootcamp_pg_mentor_tags {
   display: flex;
   flex-wrap: wrap;
