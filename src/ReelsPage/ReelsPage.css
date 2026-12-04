@@ -1,0 +1,233 @@
+.upskld_reels_pg_wrapper {
+  padding: 48px 16px 64px;
+  background: #f6f1ff;
+  color: #0f0a2a;
+  box-sizing: border-box;
+}
+
+.upskld_reels_pg_wrapper *,
+.upskld_reels_pg_wrapper *::before,
+.upskld_reels_pg_wrapper *::after {
+  box-sizing: border-box;
+}
+
+.upskld_reels_pg_container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.upskld_reels_pg_title {
+  margin: 0 0 32px;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  color: #40159f;
+}
+
+/* ---------- Slider ---------- */
+.upskld_reels_pg_slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.upskld_reels_pg_viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  /* room so card shadows are not clipped */
+  padding: 8px 0 16px;
+}
+
+.upskld_reels_pg_track {
+  --upskld_reels_gap: 24px;
+  --upskld_reels_per_view: 3;
+  --upskld_reels_card_w: calc(
+    (100% - (var(--upskld_reels_per_view) - 1) * var(--upskld_reels_gap)) /
+      var(--upskld_reels_per_view)
+  );
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--upskld_reels_gap);
+  transform: translateX(
+    calc(
+      var(--upskld_reels_index) * -1 *
+        (var(--upskld_reels_card_w) + var(--upskld_reels_gap))
+    )
+  );
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+/* ---------- Card ---------- */
+.upskld_reels_pg_card {
+  flex: 0 0 var(--upskld_reels_card_w);
+  width: var(--upskld_reels_card_w);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(64, 21, 159, 0.12);
+}
+
+/* Fixed 4:5 frame (1080 x 1350). The video always fills this frame */
+.upskld_reels_pg_video_box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #0f0a2a;
+  border-radius: 12px;
+  /* keeps rounded corners clipping the video on Safari */
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.upskld_reels_pg_video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+  background: #0f0a2a;
+}
+
+/* Whole video visible, no cropping */
+.upskld_reels_pg_video_contain {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Video fills the frame, edges may be cropped */
+.upskld_reels_pg_video_cover {
+  object-fit: cover;
+  object-position: center;
+}
+
+.upskld_reels_pg_book {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(100deg, #40159f, #7a1fc4);
+  border-radius: 10px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.upskld_reels_pg_book:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* ---------- Prev / Next ---------- */
+.upskld_reels_pg_nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  color: #40159f;
+  background: #fff;
+  border: 1px solid #cfc3ee;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(64, 21, 159, 0.15);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.upskld_reels_pg_nav:hover:not(:disabled) {
+  color: #fff;
+  background: #40159f;
+}
+
+.upskld_reels_pg_nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.upskld_reels_pg_nav:focus-visible {
+  outline: 2px solid #7a1fc4;
+  outline-offset: 2px;
+}
+
+/* ---------- Dots ---------- */
+.upskld_reels_pg_dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.upskld_reels_pg_dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  background: #cfc3ee;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.upskld_reels_pg_dot_active {
+  width: 26px;
+  background: #40159f;
+}
+
+/* ---------- Tablet: 2 cards ---------- */
+@media (max-width: 1024px) {
+  .upskld_reels_pg_title {
+    font-size: 30px;
+  }
+
+  .upskld_reels_pg_track {
+    --upskld_reels_per_view: 2;
+    --upskld_reels_gap: 18px;
+  }
+}
+
+/* ---------- Mobile: 1 card ---------- */
+@media (max-width: 640px) {
+  .upskld_reels_pg_wrapper {
+    padding: 32px 12px 48px;
+  }
+
+  .upskld_reels_pg_title {
+    margin-bottom: 22px;
+    font-size: 24px;
+  }
+
+  .upskld_reels_pg_track {
+    --upskld_reels_per_view: 1;
+    --upskld_reels_gap: 14px;
+  }
+
+  .upskld_reels_pg_slider {
+    gap: 8px;
+  }
+
+  .upskld_reels_pg_nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .upskld_reels_pg_card {
+    padding: 10px;
+  }
+}
