@@ -43,9 +43,10 @@ test("course cards stay concise and link to individual detail pages", () => {
   expect(screen.getByRole("heading", { name: "AI for Seniors" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "AI for One-Person Enterprise" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "AI for Sustainability" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Mail Testing" })).toBeInTheDocument();
 
   const detailsLinks = screen.getAllByRole("link", { name: /View details for/ });
-  expect(detailsLinks).toHaveLength(7);
+  expect(detailsLinks).toHaveLength(8);
   expect(detailsLinks[0]).toHaveAttribute("href", "/courses/data-analytics");
   expect(screen.queryByText("₹1,500")).not.toBeInTheDocument();
   expect(screen.getAllByText("Upcoming")).toHaveLength(3);
@@ -209,6 +210,65 @@ test("free Basic Live enrollment skips Razorpay and submits through student-form
     })
   );
 
+});
+
+test("creates a ₹1 Razorpay checkout for the exact Mail Testing course option", async () => {
+  window.history.replaceState({}, "", "/courses/mail-testing");
+  const pay = jest.fn();
+  useRazorpay.mockReturnValue({ pay, loading: false });
+  global.fetch = jest.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({ success: true }),
+  });
+  render(<CourseDetailsPage />);
+
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: "Enroll in Test Self-paced course for Mail Testing",
+    })
+  );
+  fireEvent.change(screen.getByLabelText("Name"), {
+    target: { value: "Taylor Learner" },
+  });
+  fireEvent.change(screen.getByLabelText("Email"), {
+    target: { value: "taylor@example.com" },
+  });
+  fireEvent.change(screen.getByLabelText("Phone number"), {
+    target: { value: "9876543210" },
+  });
+  fireEvent.change(screen.getByLabelText("City / place"), {
+    target: { value: "Chennai" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Continue to payment" }));
+
+  expect(pay).toHaveBeenCalledWith(
+    expect.objectContaining({
+      amount: 1,
+      description: "Mail Testing · Test · Self-paced",
+      notes: expect.objectContaining({
+        course: "Mail Testing · Test · Self-paced",
+        courseTitle: "Mail Testing",
+        tier: "Test",
+        format: "Self-paced",
+      }),
+    })
+  );
+
+  const paymentData = {
+    razorpay_order_id: "order_test",
+    razorpay_payment_id: "pay_test",
+    razorpay_signature: "signature_test",
+  };
+  await act(async () => pay.mock.calls[0][0].onSuccess(paymentData));
+
+  expect(JSON.parse(global.fetch.mock.calls[0][1].body)).toEqual({
+    course: "Mail Testing · Test · Self-paced",
+    name: "Taylor Learner",
+    email: "taylor@example.com",
+    phone: "9876543210",
+    city: "Chennai",
+    ...paymentData,
+  });
 });
 
 test("upcoming courses do not offer live enrollment", () => {

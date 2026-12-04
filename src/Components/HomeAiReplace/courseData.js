@@ -305,6 +305,23 @@ const courses = [
       },
     ],
   },
+  {
+    id: "mail-testing",
+    title: "Mail Testing",
+    description: "Test self-paced course enrollment and confirmation emails.",
+    blurb: "Test self-paced course enrollment and confirmation emails.",
+    enrollmentOption: { tier: "Test", format: "Self-paced" },
+    enrollmentLabel: "Enrollment open",
+    k: -14,
+    tiers: [
+      {
+        name: "Test",
+        details: "Enrollment test",
+        modules: [],
+        prices: [{ format: "Self-paced", amount: "₹1" }],
+      },
+    ],
+  },
 ];
 
 export default courses;

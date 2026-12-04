@@ -28,6 +28,16 @@ const CourseDetailsPage = () => {
     }
   };
 
+  const enrollmentOption = course.enrollmentOption || {
+    tier: "Basic",
+    format: "Live",
+  };
+  const enrollmentCourseName = enrollment
+    ? course.enrollmentOption
+      ? `${course.title} · ${enrollment.tier.name} · ${enrollment.price.format}`
+      : `${course.title} - ${enrollment.tier.name} ${enrollment.price.format}`
+    : "";
+
   const submitFreeEnrollment = async () => {
     const response = await fetch(`${API_BASE}/api/student-form`, {
       method: "POST",
@@ -41,7 +51,7 @@ const CourseDetailsPage = () => {
         audience: "Courses",
         detailLabel: "Selected course",
         detailKey: "course",
-        detail: `${course.title} - Basic Live`,
+        detail: enrollmentCourseName,
       }),
     });
     const result = await response.json();
@@ -62,7 +72,7 @@ const CourseDetailsPage = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          course: `${course.title} - Basic Live`,
+          course: enrollmentCourseName,
           name: details.name.trim(),
           email: details.email.trim(),
           phone: details.phone.trim(),
@@ -127,7 +137,9 @@ const CourseDetailsPage = () => {
     setIsSubmitting(true);
     pay({
       amount,
-      description: `${course.title} - Basic Live Course`,
+      description: course.enrollmentOption
+        ? enrollmentCourseName
+        : `${course.title} - Basic Live Course`,
       prefill: {
         name: details.name.trim(),
         email: details.email.trim(),
@@ -137,8 +149,9 @@ const CourseDetailsPage = () => {
         type: "course",
         courseId: course.id,
         courseTitle: course.title,
-        tier: "Basic",
-        format: "Live",
+        course: enrollmentCourseName,
+        tier: enrollment.tier.name,
+        format: enrollment.price.format,
       },
       onSuccess: confirmPaidEnrollment,
       onFailure: (error) => {
@@ -173,10 +186,13 @@ const CourseDetailsPage = () => {
             <p className="course_details_pg_description">{course.description}</p>
             <p
               className={`course_details_pg_status ${
-                course.liveEnrollment ? "course_details_pg_status_live" : ""
+                course.liveEnrollment || course.enrollmentOption
+                  ? "course_details_pg_status_live"
+                  : ""
               }`}
             >
-              {course.liveEnrollment ? "Live enrollment open" : "Upcoming"}
+              {course.enrollmentLabel ||
+                (course.liveEnrollment ? "Live enrollment open" : "Upcoming")}
             </p>
           </header>
 
@@ -216,13 +232,13 @@ const CourseDetailsPage = () => {
                           {price.upcoming && (
                             <span className="course_details_pg_upcoming">Upcoming</span>
                           )}
-                          {course.liveEnrollment &&
-                            tier.name === "Basic" &&
-                            price.format === "Live" && (
+                          {(course.liveEnrollment || course.enrollmentOption) &&
+                            tier.name === enrollmentOption.tier &&
+                            price.format === enrollmentOption.format && (
                               <button
                                 className="course_details_pg_enroll"
                                 type="button"
-                                aria-label={`Enroll in Basic Live course for ${course.title}`}
+                                aria-label={`Enroll in ${enrollmentOption.tier} ${enrollmentOption.format} course for ${course.title}`}
                                 disabled={payLoading}
                                 onClick={() => setEnrollment({ tier, price })}
                               >
@@ -289,7 +305,7 @@ const CourseDetailsPage = () => {
           >
             <h2 id="course-enroll-title">Enroll in {course.title}</h2>
             <p className="course_enroll_modal_course">
-              Selected course: <strong>Basic Live</strong>
+              Selected course: <strong>{`${enrollment.tier.name} ${enrollment.price.format}`}</strong>
               <span>{enrollment.price.amount}</span>
             </p>
             <form onSubmit={handleEnrollmentSubmit}>
@@ -371,9 +387,9 @@ const CourseDetailsPage = () => {
                       : "Starting payment..."
                     : pendingPayment
                     ? "Retry confirmation"
-                    : Number(enrollment.price.amount.replace(/[^\d]/g, "")) > 0
-                    ? "Continue to payment"
-                    : "Complete free enrollment"}
+                    : Number(enrollment.price.amount.replace(/[^\d]/g, "")) === 0
+                    ? "Complete free enrollment"
+                    : "Continue to payment"}
                 </button>
               </div>
             </form>
