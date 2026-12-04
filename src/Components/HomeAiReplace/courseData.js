@@ -3,6 +3,8 @@ const courses = [
     id: "data-analytics",
     title: "AI for Data Analytics",
     liveEnrollment: true,
+    startDate: "9 January 2027",
+    duration: "1 day · 4 hours",
     description: "From statistics basics to testing, visualisation and reporting",
     blurb: "From statistics basics to testing, visualisation and reporting",
     k: -14,
@@ -19,13 +21,14 @@ const courses = [
           { title: "Prompting guide for data questions", description: "Beginner’s guide to prompting AI for data analysis" },
         ],
         prices: [
-          { format: "Self-paced", amount: "₹800" },
+          { format: "Self-paced", amount: "₹800", upcoming: true },
           { format: "Live", amount: "₹2,000" },
         ],
       },
       {
         name: "Advanced",
         details: "6 modules",
+        upcoming: true,
         modules: [
           { title: "Data visualisation in depth", description: "Which stage to visualise at, and how" },
           { title: "Basics of testing", description: "Main focus: hypothesis testing" },
@@ -36,8 +39,8 @@ const courses = [
         ],
         // bonus: { title: "Data presentation", description: "Presenting data findings" },
         prices: [
-          { format: "Self-paced", amount: "₹2,500" },
-          { format: "Live", amount: "₹6,000" },
+          { format: "Self-paced", amount: "₹2,500", upcoming: true },
+          { format: "Live", amount: "₹6,000", upcoming: true },
         ],
       },
       {
@@ -56,6 +59,8 @@ const courses = [
     id: "sales",
     title: "AI for Sales",
     liveEnrollment: true,
+    startDate: "12 December 2026",
+    duration: "1 day · 4 hours",
     description: "AI across the sales funnel, CRM, pricing and sales metrics",
     blurb: "AI across the sales funnel, CRM, pricing and sales metrics",
     k: -28,
@@ -72,13 +77,14 @@ const courses = [
           { title: "Prompting and scheduling guide for sales", description: "Ready-made prompts and scheduling for sales tasks" },
         ],
         prices: [
-          { format: "Self-paced", amount: "₹1,500" },
+          { format: "Self-paced", amount: "₹1,500", upcoming: true },
           { format: "Live", amount: "₹3,500" },
         ],
       },
       {
         name: "Advanced",
         details: "6 modules",
+        upcoming: true,
         modules: [
           { title: "CRM, automation and forecasting with AI", description: "With a light look at forecasting, where AI is still limited" },
           { title: "Pricing", description: "Cost-based to value-based pricing by sector and industry, and how AI helps" },
@@ -88,8 +94,8 @@ const courses = [
           { title: "Sales metrics investors look for", description: "Customer lifetime value, retention, engagement" },
         ],
         prices: [
-          { format: "Self-paced", amount: "₹4,500" },
-          { format: "Live", amount: "₹8,000" },
+          { format: "Self-paced", amount: "₹4,500", upcoming: true },
+          { format: "Live", amount: "₹8,000", upcoming: true },
         ],
       },
     ],
@@ -98,6 +104,8 @@ const courses = [
     id: "finance",
     title: "AI for Finance",
     liveEnrollment: true,
+    startDate: "19 December 2026",
+    duration: "1 day · 4 hours",
     description: "Accounting processes, automation, reporting and compliance",
     blurb: "Accounting processes, automation, reporting and compliance",
     k: -14,
@@ -114,13 +122,14 @@ const courses = [
           { title: "Prompting guide for finance", description: "Plus checking AI’s numbers" },
         ],
         prices: [
-          { format: "Self-paced", amount: "₹800" },
+          { format: "Self-paced", amount: "₹800", upcoming: true },
           { format: "Live", amount: "₹2,000" },
         ],
       },
       {
         name: "Advanced",
         details: "6 modules",
+        upcoming: true,
         modules: [
           { title: "Bookkeeping and reconciliation automation", description: "Sorting expenses, matching invoices, reconciling accounts" },
           { title: "Budgeting and cash flow tracking", description: "Focus on tracking rather than forecasting, where AI is still weak" },
@@ -131,8 +140,8 @@ const courses = [
         ],
         // bonus: { title: "Investor data room with AI" },
         prices: [
-          { format: "Self-paced", amount: "₹2,500" },
-          { format: "Live", amount: "₹6,000" },
+          { format: "Self-paced", amount: "₹2,500", upcoming: true },
+          { format: "Live", amount: "₹6,000", upcoming: true },
         ],
       },
     ],
@@ -141,6 +150,8 @@ const courses = [
     id: "hr",
     title: "AI for HR",
     liveEnrollment: true,
+    startDate: "23 January 2027",
+    duration: "1 day · 4 hours",
     description: "Hiring, talent management, retention and HR analytics",
     blurb: "Hiring, talent management, retention and HR analytics",
     k: -22,
@@ -158,7 +169,7 @@ const courses = [
         ],
         // bonus: { title: "Building your AI HR tech stack", description: "Tools free to paid and how they connect with HR software" },
         prices: [
-          { format: "Self-paced", amount: "₹1,500" },
+          { format: "Self-paced", amount: "₹1,500", upcoming: true },
           { format: "Live", amount: "₹3,500" },
         ],
       },

@@ -52,6 +52,7 @@ test("course cards stay concise and link to individual detail pages", () => {
   expect(screen.getAllByText("Live enrollment open")).toHaveLength(4);
 });
 
+
 test.each([
   ["data-analytics", "AI for Data Analytics", ["₹800", "₹2,000", "₹2,500", "₹6,000", "₹10,000"]],
   ["sales", "AI for Sales", ["₹1,500", "₹3,500", "₹4,500", "₹8,000"]],

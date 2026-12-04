@@ -81,6 +81,54 @@
   color: #17613a;
 }
 
+.course_details_pg_schedule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.course_details_pg_schedule span {
+  display: inline-flex;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #e4dcf9;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #6b6784;
+  font-size: 12px;
+}
+
+.course_details_pg_schedule strong {
+  color: #4a1a9e;
+}
+
+.course_details_pg_upcoming {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #fdecc2;
+  color: #6b4a00;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.course_details_pg_live_schedule {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 5px;
+  color: #6b6784;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.course_details_pg_live_schedule strong {
+  color: #4a1a9e;
+}
+
 .course_details_pg_section_head {
   display: flex;
   align-items: baseline;

@@ -191,15 +191,31 @@ const CourseDetailsPage = () => {
                 <article key={tier.name} className="course_details_pg_tier">
                   <header className="course_details_pg_tier_header">
                     <h3>{tier.name}</h3>
-                    <span>{tier.details}</span>
+                    <span>
+                      {tier.details}
+                      {tier.upcoming && " · Upcoming"}
+                    </span>
                   </header>
 
                   <dl className="course_details_pg_prices">
                     {tier.prices.map((price) => (
                       <div key={price.format} className="course_details_pg_price">
-                        <dt>{price.format}</dt>
+                        <dt>
+                          {price.format}
+                          {course.startDate &&
+                            tier.name === "Basic" &&
+                            price.format === "Live" && (
+                              <span className="course_details_pg_live_schedule">
+                                <span><strong>Starts:</strong> {course.startDate}</span>
+                                <span><strong>Duration:</strong> {course.duration}</span>
+                              </span>
+                            )}
+                        </dt>
                         <dd>
                           {price.amount}
+                          {price.upcoming && (
+                            <span className="course_details_pg_upcoming">Upcoming</span>
+                          )}
                           {course.liveEnrollment &&
                             tier.name === "Basic" &&
                             price.format === "Live" && (
