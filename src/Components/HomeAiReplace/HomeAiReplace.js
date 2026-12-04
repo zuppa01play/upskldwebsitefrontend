@@ -159,6 +159,13 @@ const HomeAiReplace = () => {
                       </span>
                     </div>
                     <span className="home_course_ho_pg_card_levels">{levels}</span>
+                    <span
+                      className={`home_course_ho_pg_status ${
+                        course.liveEnrollment ? "home_course_ho_pg_status_live" : ""
+                      }`}
+                    >
+                      {course.liveEnrollment ? "Live enrollment open" : "Upcoming"}
+                    </span>
                     <h3 className="home_course_ho_pg_card_title">{course.title}</h3>
                     <p className="home_course_ho_pg_card_description">
                       {course.blurb || course.description}

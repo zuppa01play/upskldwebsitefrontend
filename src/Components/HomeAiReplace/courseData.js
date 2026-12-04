@@ -54,6 +54,7 @@ const courses = [
   {
     id: "sales",
     title: "AI for Sales",
+    liveEnrollment: true,
     description: "AI across the sales funnel, CRM, pricing and sales metrics",
     blurb: "AI across the sales funnel, CRM, pricing and sales metrics",
     k: -28,
@@ -95,6 +96,7 @@ const courses = [
   {
     id: "finance",
     title: "AI for Finance",
+    liveEnrollment: true,
     description: "Accounting processes, automation, reporting and compliance",
     blurb: "Accounting processes, automation, reporting and compliance",
     k: -14,

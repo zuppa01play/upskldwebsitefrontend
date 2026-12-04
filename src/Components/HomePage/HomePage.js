@@ -53,7 +53,7 @@ const content = [
     bootcamp: {
       label: "AI Bootcamp starts on",
       date: "05-12-2026",
-      start: "2026-12-05T00:00:00+05:30",
+      start: "2026-12-05T09:59:59+05:30",
     },
     images: [
       smallbusinessImgOne,

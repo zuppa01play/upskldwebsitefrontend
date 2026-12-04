@@ -1,14 +1,156 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { toast } from "react-toastify";
 import courses from "./courseData";
+import useRazorpay from "../../hooks/useRazorpay";
 import "./CourseDetailsPage.css";
+
+const API_BASE =
+  process.env.REACT_APP_API_URL ||
+  (window.location.hostname === "localhost" ? "http://localhost:4002" : "");
 
 const CourseDetailsPage = () => {
   const { courseId } = useParams();
   const course = courses.find((item) => item.id === courseId);
+  const { pay, loading: payLoading } = useRazorpay();
+  const [enrollment, setEnrollment] = useState(null);
+  const [details, setDetails] = useState({ name: "", email: "", phone: "", city: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [pendingPayment, setPendingPayment] = useState(null);
 
   if (!course) return <Navigate to="/#courses" replace />;
+
+  const closeEnrollment = () => {
+    setEnrollment(null);
+    if (!pendingPayment) {
+      setDetails({ name: "", email: "", phone: "", city: "" });
+    }
+  };
+
+  const submitFreeEnrollment = async () => {
+    const response = await fetch(`${API_BASE}/api/student-form`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fullName: details.name.trim(),
+        email: details.email.trim(),
+        phone: details.phone.trim(),
+        city: details.city.trim(),
+        role: "Course learner",
+        audience: "Courses",
+        detailLabel: "Selected course",
+        detailKey: "course",
+        detail: `${course.title} - Basic Live`,
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok || result.success === false) {
+      throw new Error(result.message || "Could not complete your enrollment.");
+    }
+
+    toast.success("Free course enrollment submitted.");
+    closeEnrollment();
+  };
+
+  const confirmPaidEnrollment = async (paymentData) => {
+    setIsSubmitting(true);
+    setPendingPayment(paymentData);
+
+    try {
+      const response = await fetch(`${API_BASE}/api/course-enroll/confirm`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          course: `${course.title} - Basic Live`,
+          name: details.name.trim(),
+          email: details.email.trim(),
+          phone: details.phone.trim(),
+          city: details.city.trim(),
+          razorpay_order_id: paymentData.razorpay_order_id,
+          razorpay_payment_id: paymentData.razorpay_payment_id,
+          razorpay_signature: paymentData.razorpay_signature,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || result.success === false) {
+        throw new Error(result.message || "Could not confirm your enrollment.");
+      }
+
+      toast.success("Enrollment confirmed. Confirmation emails have been sent.");
+      setEnrollment(null);
+      setDetails({ name: "", email: "", phone: "", city: "" });
+      setPendingPayment(null);
+    } catch (error) {
+      toast.error(
+        `${error.message || "Enrollment confirmation failed."} Your payment succeeded. Retry or contact growth@impactree.ai with payment ID ${paymentData.razorpay_payment_id}.`,
+        { autoClose: 12000 }
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleEnrollmentSubmit = async (event) => {
+    event.preventDefault();
+    if (!enrollment) return;
+
+    if (pendingPayment) {
+      await confirmPaidEnrollment(pendingPayment);
+      return;
+    }
+
+    const rawAmount = enrollment.price.amount.replace(/[^\d]/g, "");
+    if (!rawAmount) {
+      toast.error("The course price is invalid. Please contact support.");
+      return;
+    }
+
+    const amount = Number(rawAmount);
+    if (!Number.isFinite(amount) || amount < 0) {
+      toast.error("The course price is invalid. Please contact support.");
+      return;
+    }
+
+    if (amount === 0) {
+      setIsSubmitting(true);
+      try {
+        await submitFreeEnrollment();
+      } catch (error) {
+        toast.error(error.message || "Could not complete your enrollment.");
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
+
+    setIsSubmitting(true);
+    pay({
+      amount,
+      description: `${course.title} - Basic Live Course`,
+      prefill: {
+        name: details.name.trim(),
+        email: details.email.trim(),
+        contact: details.phone.trim(),
+      },
+      notes: {
+        type: "course",
+        courseId: course.id,
+        courseTitle: course.title,
+        tier: "Basic",
+        format: "Live",
+      },
+      onSuccess: confirmPaidEnrollment,
+      onFailure: (error) => {
+        setIsSubmitting(false);
+        if (error?.message !== "Payment cancelled") {
+          toast.error(
+            error?.description || error?.message || "Payment failed. Please try again."
+          );
+        }
+      },
+    });
+  };
 
   return (
     <>
@@ -29,6 +171,13 @@ const CourseDetailsPage = () => {
             <span className="course_details_pg_eyebrow">Course details</span>
             <h1 className="course_details_pg_title">{course.title}</h1>
             <p className="course_details_pg_description">{course.description}</p>
+            <p
+              className={`course_details_pg_status ${
+                course.liveEnrollment ? "course_details_pg_status_live" : ""
+              }`}
+            >
+              {course.liveEnrollment ? "Live enrollment open" : "Upcoming"}
+            </p>
           </header>
 
           <section aria-labelledby="course-details-options">
@@ -49,7 +198,22 @@ const CourseDetailsPage = () => {
                     {tier.prices.map((price) => (
                       <div key={price.format} className="course_details_pg_price">
                         <dt>{price.format}</dt>
-                        <dd>{price.amount}</dd>
+                        <dd>
+                          {price.amount}
+                          {course.liveEnrollment &&
+                            tier.name === "Basic" &&
+                            price.format === "Live" && (
+                              <button
+                                className="course_details_pg_enroll"
+                                type="button"
+                                aria-label={`Enroll in Basic Live course for ${course.title}`}
+                                disabled={payLoading}
+                                onClick={() => setEnrollment({ tier, price })}
+                              >
+                                Enroll
+                              </button>
+                            )}
+                        </dd>
                       </div>
                     ))}
                   </dl>
@@ -98,6 +262,108 @@ const CourseDetailsPage = () => {
           </section>
         </div>
       </main>
+
+      {enrollment && (
+        <div className="course_enroll_modal_backdrop">
+          <section
+            className="course_enroll_modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="course-enroll-title"
+          >
+            <h2 id="course-enroll-title">Enroll in {course.title}</h2>
+            <p className="course_enroll_modal_course">
+              Selected course: <strong>Basic Live</strong>
+              <span>{enrollment.price.amount}</span>
+            </p>
+            <form onSubmit={handleEnrollmentSubmit}>
+              <label>
+                Name
+                <input
+                  autoComplete="name"
+                  name="name"
+                  required
+                  value={details.name}
+                  disabled={Boolean(pendingPayment)}
+                  onChange={(event) =>
+                    setDetails((current) => ({ ...current, name: event.target.value }))
+                  }
+                />
+              </label>
+              <label>
+                Email
+                <input
+                  autoComplete="email"
+                  name="email"
+                  type="email"
+                  required
+                  value={details.email}
+                  disabled={Boolean(pendingPayment)}
+                  onChange={(event) =>
+                    setDetails((current) => ({ ...current, email: event.target.value }))
+                  }
+                />
+              </label>
+              <label>
+                Phone number
+                <input
+                  autoComplete="tel"
+                  name="phone"
+                  type="tel"
+                  inputMode="numeric"
+                  pattern="[6-9][0-9]{9}"
+                  title="Enter a valid 10 digit Indian mobile number"
+                  maxLength="10"
+                  required
+                  value={details.phone}
+                  disabled={Boolean(pendingPayment)}
+                  onChange={(event) =>
+                    setDetails((current) => ({ ...current, phone: event.target.value }))
+                  }
+                />
+              </label>
+              <label>
+                City / place
+                <input
+                  autoComplete="address-level2"
+                  name="city"
+                  required
+                  value={details.city}
+                  disabled={Boolean(pendingPayment)}
+                  onChange={(event) =>
+                    setDetails((current) => ({ ...current, city: event.target.value }))
+                  }
+                />
+              </label>
+              <div className="course_enroll_modal_actions">
+                <button
+                  type="button"
+                  className="course_enroll_cancel"
+                  disabled={isSubmitting || payLoading}
+                  onClick={closeEnrollment}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="course_details_pg_enroll"
+                  disabled={isSubmitting || payLoading}
+                >
+                  {isSubmitting
+                    ? pendingPayment
+                      ? "Confirming enrollment..."
+                      : "Starting payment..."
+                    : pendingPayment
+                    ? "Retry confirmation"
+                    : Number(enrollment.price.amount.replace(/[^\d]/g, "")) > 0
+                    ? "Continue to payment"
+                    : "Complete free enrollment"}
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
     </>
   );
 };
