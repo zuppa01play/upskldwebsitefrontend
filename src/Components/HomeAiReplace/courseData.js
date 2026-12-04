@@ -2,6 +2,7 @@ const courses = [
   {
     id: "data-analytics",
     title: "AI for Data Analytics",
+    liveEnrollment: true,
     description: "From statistics basics to testing, visualisation and reporting",
     blurb: "From statistics basics to testing, visualisation and reporting",
     k: -14,
@@ -139,6 +140,7 @@ const courses = [
   {
     id: "hr",
     title: "AI for HR",
+    liveEnrollment: true,
     description: "Hiring, talent management, retention and HR analytics",
     blurb: "Hiring, talent management, retention and HR analytics",
     k: -22,

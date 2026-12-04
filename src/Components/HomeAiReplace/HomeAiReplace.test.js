@@ -48,8 +48,8 @@ test("course cards stay concise and link to individual detail pages", () => {
   expect(detailsLinks).toHaveLength(7);
   expect(detailsLinks[0]).toHaveAttribute("href", "/courses/data-analytics");
   expect(screen.queryByText("₹1,500")).not.toBeInTheDocument();
-  expect(screen.getAllByText("Upcoming")).toHaveLength(5);
-  expect(screen.getAllByText("Live enrollment open")).toHaveLength(2);
+  expect(screen.getAllByText("Upcoming")).toHaveLength(3);
+  expect(screen.getAllByText("Live enrollment open")).toHaveLength(4);
 });
 
 test.each([
@@ -112,8 +112,10 @@ test("shows bonus modules and guided cohort outcomes", () => {
 });
 
 test.each([
+  ["data-analytics", "AI for Data Analytics", 2000],
   ["sales", "AI for Sales", 3500],
   ["finance", "AI for Finance", 2000],
+  ["hr", "AI for HR", 3500],
 ])("asks for learner details before paying for %s Basic Live", async (courseId, title, amount) => {
   window.history.replaceState({}, "", `/courses/${courseId}`);
   const pay = jest.fn();
@@ -209,7 +211,7 @@ test("free Basic Live enrollment skips Razorpay and submits through student-form
 });
 
 test("upcoming courses do not offer live enrollment", () => {
-  window.history.replaceState({}, "", "/courses/data-analytics");
+  window.history.replaceState({}, "", "/courses/seniors");
   useRazorpay.mockReturnValue({ pay: jest.fn(), loading: false });
   render(<CourseDetailsPage />);
 
