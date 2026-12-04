@@ -141,16 +141,32 @@ test.each([
   fireEvent.change(screen.getByLabelText("City / place"), { target: { value: "Chennai" } });
   fireEvent.click(screen.getByRole("button", { name: "Continue to payment" }));
 
+  const taxableAmount = amount;
+  const gstAmount = Math.round((amount * 0.18) * 100) / 100;
+  const totalAmount = taxableAmount + gstAmount;
+  expect(screen.getByText("GST (18%)")).toBeInTheDocument();
+  expect(screen.getByText("Total to pay")).toBeInTheDocument();
+
   expect(pay).toHaveBeenCalledWith(
     expect.objectContaining({
-      amount,
+      amount: totalAmount,
       description: `${title} - Basic Live Course`,
       prefill: {
         name: "Taylor Learner",
         email: "taylor@example.com",
         contact: "9876543210",
       },
-      notes: expect.objectContaining({ type: "course", courseId, tier: "Basic", format: "Live" }),
+      notes: expect.objectContaining({
+        type: "course",
+        courseId,
+        tier: "Basic",
+        format: "Live",
+        gstRate: "18",
+        gstInclusive: "false",
+        taxableAmount: String(taxableAmount),
+        gstAmount: String(gstAmount),
+        totalAmount: String(totalAmount),
+      }),
     })
   );
 
@@ -165,6 +181,11 @@ test.each([
   expect(confirmUrl).toContain("/api/course-enroll/confirm");
   expect(JSON.parse(confirmOptions.body)).toEqual({
     course: `${title} - Basic Live`,
+    gstRate: 18,
+    gstInclusive: false,
+    taxableAmount,
+    gstAmount,
+    totalAmount,
     name: "Taylor Learner",
     email: "taylor@example.com",
     phone: "9876543210",
@@ -243,16 +264,26 @@ test("creates a ₹1 Razorpay checkout for the exact Mail Testing course option"
 
   expect(pay).toHaveBeenCalledWith(
     expect.objectContaining({
-      amount: 1,
+      amount: 1.18,
       description: "Mail Testing · Test · Self-paced",
       notes: expect.objectContaining({
         course: "Mail Testing · Test · Self-paced",
         courseTitle: "Mail Testing",
         tier: "Test",
         format: "Self-paced",
+        gstRate: "18",
+        gstInclusive: "false",
+        taxableAmount: "1",
+        gstAmount: "0.18",
+        totalAmount: "1.18",
       }),
     })
   );
+  expect(screen.getByText("Course price")).toBeInTheDocument();
+  expect(screen.getByText("GST (18%)")).toBeInTheDocument();
+  expect(screen.getByText("₹0.18")).toBeInTheDocument();
+  expect(screen.getByText("Total to pay")).toBeInTheDocument();
+  expect(screen.getByText("₹1.18")).toBeInTheDocument();
 
   const paymentData = {
     razorpay_order_id: "order_test",
@@ -263,6 +294,11 @@ test("creates a ₹1 Razorpay checkout for the exact Mail Testing course option"
 
   expect(JSON.parse(global.fetch.mock.calls[0][1].body)).toEqual({
     course: "Mail Testing · Test · Self-paced",
+    gstRate: 18,
+    gstInclusive: false,
+    taxableAmount: 1,
+    gstAmount: 0.18,
+    totalAmount: 1.18,
     name: "Taylor Learner",
     email: "taylor@example.com",
     phone: "9876543210",

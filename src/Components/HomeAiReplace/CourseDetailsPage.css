@@ -114,15 +114,20 @@
 }
 
 .course_details_pg_live_schedule {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
   gap: 2px;
   margin-top: 5px;
   color: #6b6784;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.35;
+}
+
+.course_details_pg_live_schedule > span {
+  display: grid;
+  grid-template-columns: 68px max-content;
+  column-gap: 4px;
+  white-space: nowrap;
 }
 
 .course_details_pg_live_schedule strong {
@@ -152,9 +157,13 @@
 
 .course_details_pg_tiers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 22px;
+}
+
+.course_details_pg_tier_guided {
+  grid-column: 1 / -1;
 }
 
 .course_details_pg_tier {
@@ -183,6 +192,16 @@
   font-size: 12px;
 }
 
+@media (max-width: 640px) {
+  .course_details_pg_tiers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course_details_pg_tier_guided {
+    grid-column: auto;
+  }
+}
+
 .course_details_pg_prices {
   display: flex;
   flex-direction: column;
@@ -192,8 +211,9 @@
 
 .course_details_pg_price {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   padding-top: 8px;
   border-top: 1px solid #e4dcf9;
@@ -203,14 +223,28 @@
 .course_details_pg_price dd {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 12px;
-  margin: 0;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: auto;
+  margin-top: 0;
+  margin-bottom: 0;
   color: #0f0a2a;
   font-size: 21px;
   font-weight: 800;
 }
 
+.course_details_pg_gst_suffix {
+  color: #5d5978;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .course_details_pg_enroll {
+  flex: 0 0 auto;
   padding: 8px 16px;
   border: 0;
   border-radius: 8px;
@@ -273,6 +307,41 @@
 
 .course_enroll_modal_course strong {
   color: #0f0a2a;
+}
+
+.course_enroll_gst_breakdown {
+  display: grid;
+  gap: 7px;
+  margin: -8px 0 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f7f4fc;
+  color: #5d5978;
+  font-size: 13px;
+}
+
+.course_enroll_gst_breakdown div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.course_enroll_gst_breakdown dt,
+.course_enroll_gst_breakdown dd {
+  margin: 0;
+}
+
+.course_enroll_gst_breakdown dd {
+  color: #0f0a2a;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.course_enroll_gst_total {
+  padding-top: 7px;
+  border-top: 1px solid #e4dcf9;
+  color: #0f0a2a;
+  font-weight: 800;
 }
 
 .course_enroll_modal form {

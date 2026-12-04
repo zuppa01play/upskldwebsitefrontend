@@ -10,6 +10,23 @@ const API_BASE =
   process.env.REACT_APP_API_URL ||
   (window.location.hostname === "localhost" ? "http://localhost:4002" : "");
 
+const GST_RATE = 18;
+
+const formatRupees = (amount) =>
+  `₹${amount.toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+
+const getGstBreakdown = (courseAmount) => {
+  const gstAmount = Math.round(courseAmount * GST_RATE) / 100;
+  return {
+    courseAmount,
+    gstAmount,
+    totalAmount: Math.round((courseAmount + gstAmount) * 100) / 100,
+  };
+};
+
 const CourseDetailsPage = () => {
   const { courseId } = useParams();
   const course = courses.find((item) => item.id === courseId);
@@ -37,6 +54,13 @@ const CourseDetailsPage = () => {
       ? `${course.title} · ${enrollment.tier.name} · ${enrollment.price.format}`
       : `${course.title} - ${enrollment.tier.name} ${enrollment.price.format}`
     : "";
+  const courseAmount = enrollment
+    ? Number(enrollment.price.amount.replace(/[^\d]/g, ""))
+    : 0;
+  const gstBreakdown =
+    enrollment && courseAmount > 0
+      ? getGstBreakdown(courseAmount)
+      : null;
 
   const submitFreeEnrollment = async () => {
     const response = await fetch(`${API_BASE}/api/student-form`, {
@@ -73,6 +97,11 @@ const CourseDetailsPage = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           course: enrollmentCourseName,
+          gstRate: GST_RATE,
+          gstInclusive: false,
+          taxableAmount: gstBreakdown.courseAmount,
+          gstAmount: gstBreakdown.gstAmount,
+          totalAmount: gstBreakdown.totalAmount,
           name: details.name.trim(),
           email: details.email.trim(),
           phone: details.phone.trim(),
@@ -136,7 +165,7 @@ const CourseDetailsPage = () => {
 
     setIsSubmitting(true);
     pay({
-      amount,
+      amount: gstBreakdown.totalAmount,
       description: course.enrollmentOption
         ? enrollmentCourseName
         : `${course.title} - Basic Live Course`,
@@ -152,6 +181,11 @@ const CourseDetailsPage = () => {
         course: enrollmentCourseName,
         tier: enrollment.tier.name,
         format: enrollment.price.format,
+        gstRate: String(GST_RATE),
+        gstInclusive: "false",
+        taxableAmount: String(gstBreakdown.courseAmount),
+        gstAmount: String(gstBreakdown.gstAmount),
+        totalAmount: String(gstBreakdown.totalAmount),
       },
       onSuccess: confirmPaidEnrollment,
       onFailure: (error) => {
@@ -200,11 +234,17 @@ const CourseDetailsPage = () => {
             <div className="course_details_pg_section_head">
               <h2 id="course-details-options">Learning options and prices</h2>
               <p>Select the format that suits you.</p>
+              <p>18% GST is added to paid course prices at checkout.</p>
             </div>
 
             <div className="course_details_pg_tiers">
               {course.tiers.map((tier) => (
-                <article key={tier.name} className="course_details_pg_tier">
+                <article
+                  key={tier.name}
+                  className={`course_details_pg_tier ${
+                    tier.name === "Guided cohort" ? "course_details_pg_tier_guided" : ""
+                  }`}
+                >
                   <header className="course_details_pg_tier_header">
                     <h3>{tier.name}</h3>
                     <span>
@@ -222,13 +262,22 @@ const CourseDetailsPage = () => {
                             tier.name === "Basic" &&
                             price.format === "Live" && (
                               <span className="course_details_pg_live_schedule">
-                                <span><strong>Starts:</strong> {course.startDate}</span>
-                                <span><strong>Duration:</strong> {course.duration}</span>
+                                <span>
+                                  <strong>Starts:</strong>
+                                  <span>{course.startDate}</span>
+                                </span>
+                                <span>
+                                  <strong>Duration:</strong>
+                                  <span>{course.duration}</span>
+                                </span>
                               </span>
                             )}
                         </dt>
                         <dd>
                           {price.amount}
+                          {Number(price.amount.replace(/[^\d]/g, "")) > 0 && (
+                            <span className="course_details_pg_gst_suffix">+ GST</span>
+                          )}
                           {price.upcoming && (
                             <span className="course_details_pg_upcoming">Upcoming</span>
                           )}
@@ -308,6 +357,22 @@ const CourseDetailsPage = () => {
               Selected course: <strong>{`${enrollment.tier.name} ${enrollment.price.format}`}</strong>
               <span>{enrollment.price.amount}</span>
             </p>
+            {gstBreakdown && (
+              <dl className="course_enroll_gst_breakdown">
+                <div>
+                  <dt>Course price</dt>
+                  <dd>{formatRupees(gstBreakdown.courseAmount)}</dd>
+                </div>
+                <div>
+                  <dt>GST ({GST_RATE}%)</dt>
+                  <dd>{formatRupees(gstBreakdown.gstAmount)}</dd>
+                </div>
+                <div className="course_enroll_gst_total">
+                  <dt>Total to pay</dt>
+                  <dd>{formatRupees(gstBreakdown.totalAmount)}</dd>
+                </div>
+              </dl>
+            )}
             <form onSubmit={handleEnrollmentSubmit}>
               <label>
                 Name
