@@ -353,48 +353,9 @@ const BootCamp = () => {
               Knowing AI tools is just the beginning. Build the muscle to think, create, and solve problems with AI—and accelerate your business or career.
             </p>
 
-            <div className="bootcamp_pg_date_chip">
-              <IconCalendar />
-              <span>
-                Live on Zoom on{" "}
-                <strong className="bootcamp_pg_date_chip_date">
-                  {BOOTCAMP_DATE}
-                </strong>
-              </span>
-            </div>
+        
 
-            <div
-              className={
-                isSlotClosed
-                  ? "bootcamp_pg_notice bootcamp_pg_notice_closed"
-                  : "bootcamp_pg_notice"
-              }
-              role="status"
-            >
-              <IconClock />
-              <p className="bootcamp_pg_notice_text">
-                {isSlotClosed ? (
-                  <>
-                    <strong>Registration slots are closed.</strong> Submit your
-                    details and we will keep you updated about the next batch.
-                  </>
-                ) : (
-                  <>
-                    <strong>Registration closes on {SLOT_CLOSE_DATE}.</strong>{" "}
-                    Reserve your seat before the slots are over.
-                  </>
-                )}
-              </p>
-            </div>
-
-            <ul className="bootcamp_pg_details" aria-label="Bootcamp details">
-              {bootcampDetails.map((item) => (
-                <li key={item.id} className="bootcamp_pg_details_item">
-                  <span className="bootcamp_pg_details_label">{item.label}</span>
-                  <span className="bootcamp_pg_details_value">{item.value}</span>
-                </li>
-              ))}
-            </ul>
+           
 
             <div className="bootcamp_pg_info_card">
               <h2 className="bootcamp_pg_info_title">
