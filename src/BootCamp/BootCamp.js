@@ -10,7 +10,7 @@ import useRazorpay from "../hooks/useRazorpay";
 import "./BootCamp.css";
 import RajadhriImage from "./Rajashri.jpg";
 import bootcampVideo from "../POPUP/PopupVideo/upskld_ai_bootcamp.mp4";
-import bootcampVideoReleaseTwo from "../POPUP/PopupVideo/upskld_ai_bootcamp_1.mp4";
+import bootcampVideoReleaseTwo from "../POPUP/PopupVideo/upskld_ai_bootcamp1.mp4";
 
 // localhost-la irundha local backend, production-la same domain (/api)
 const API_BASE =
