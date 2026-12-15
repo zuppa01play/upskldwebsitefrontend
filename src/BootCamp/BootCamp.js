@@ -708,7 +708,7 @@ const BootCamp = () => {
                       <b>Ashlesha</b> is a Chartered Accountant, certified Social Auditor and a founding team member at Impactree Data Technologies. She has worked closely with start-ups on due diligence, audits and investor relations, and has set up finance systems that let small teams run clean books, meet compliance deadlines and answer investor questions with confidence. At Impactree, her work spans 80+ organisations across India, MENA and South-East Asia.
                     </p>
                     <p className="bootcamp_pg_mentor_text">
-                      <b>Her</b>view is simple: accounting is rule-based and self-checking, so it is one of the easiest functions to automate with AI. In this bootcamp she shows how, live.
+                      <b>Her</b>  view is simple: accounting is rule-based and self-checking, so it is one of the easiest functions to automate with AI. In this bootcamp she shows how, live.
                     </p>
                
                  
