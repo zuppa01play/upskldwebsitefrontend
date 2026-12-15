@@ -686,9 +686,7 @@ const BootCamp = () => {
                     />
                     <div className="bootcamp_pg_mentor_identity">
                       <h3 className="bootcamp_pg_mentor_name">{TRAINER}</h3>
-                      <span className="bootcamp_pg_mentor_role">
-                        Co-Founder, Upskld AI
-                      </span>
+                     
                     </div>
                   </div>
 
