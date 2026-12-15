@@ -1,6 +1,4 @@
-
-
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import axios from "axios";
@@ -8,7 +6,7 @@ import * as Yup from "yup";
 import { toast } from "react-toastify";
 import useRazorpay from "../hooks/useRazorpay";
 import "./BootCamp.css";
-import RajadhriImage from "./Rajashri.jpg";
+import RajadhriImage from "./Aslesha.png";
 import bootcampVideo from "../POPUP/PopupVideo/upskld_ai_bootcamp.mp4";
 import bootcampVideoReleaseTwo from "../POPUP/PopupVideo/upskld_ai_bootcamp1.mp4";
 
@@ -22,19 +20,22 @@ const PAGE_URL = `${SITE_URL}/bootcamp`;
 // Set to 0 for a free bootcamp; for paid bootcamps set > 0 matching backend BOOTCAMP_PRICE_INR
 const BOOTCAMP_PRICE = 0;
 const IS_PAID_BOOTCAMP = BOOTCAMP_PRICE > 0;
-const BOOTCAMP_DATE = "05 December 2026";
+const BOOTCAMP_DATE = "19 December 2026";
 const TIMING = "10:00 AM - 11:30 AM IST";
-const BOOTCAMP_DATE_ISO = "2026-12-05";
-const TRAINER = "Mrs. Rajashri Sai";
+const BOOTCAMP_DATE_ISO = "2026-12-19";
+const TRAINER = "Mrs.Ashlesha";
 const VENUE = "Zoom Meeting";
 
-// 04 December 2026 12:00 AM IST-la irundhu slot closed
-const SLOT_CLOSE_AT = new Date("2026-12-04T00:00:00+05:30");
-const SLOT_CLOSE_DATE = "04 December 2026";
+// 18 December 2026 12:00 AM IST-la irundhu slot closed
+const SLOT_CLOSE_AT = new Date("2026-12-18T00:00:00+05:30");
+const SLOT_CLOSE_DATE = "18 December 2026";
+
+// Countdown target: 19 December 2026, 10:30 AM IST
+const BOOTCAMP_START_AT = new Date("2026-12-19T10:30:00+05:30");
 
 const PAGE_TITLE = "AI Bootcamp for Non-Tech Learners | Upskld AI";
 const PAGE_DESCRIPTION =
-  "Join the Upskld AI bootcamp on 05 December 2026. Learn to use AI for real tasks, in plain language, live on Zoom. Register now to reserve your seat.";
+  "Join the Upskld AI bootcamp on 19 December 2026. Learn to use AI for real tasks, in plain language, live on Zoom. Register now to reserve your seat.";
 
 const EVENT_SCHEMA = {
   "@context": "https://schema.org",
@@ -81,10 +82,10 @@ const learnPoints = [
 ];
 
 const mentorTags = [
-  "Business Strategy",
-  "Applied AI Adoption",
-  "Workflow Automation",
-  "Executive & Student Mentorship",
+  "Chartered Accountant",
+  "Social Auditor",
+  // "Workflow Automation",
+  // "Executive & Student Mentorship",
 ];
 
 const videoHighlights = [
@@ -161,6 +162,62 @@ const IconCheck = () => (
   </Icon>
 );
 
+const getTimeLeft = () => {
+  const totalSeconds = Math.max(
+    0,
+    Math.ceil((BOOTCAMP_START_AT.getTime() - Date.now()) / 1000)
+  );
+  return {
+    totalSeconds,
+    units: [
+      { label: "Days", value: Math.floor(totalSeconds / 86400) },
+      { label: "Hours", value: Math.floor((totalSeconds % 86400) / 3600) },
+      { label: "Minutes", value: Math.floor((totalSeconds % 3600) / 60) },
+      { label: "Seconds", value: totalSeconds % 60 },
+    ],
+  };
+};
+
+// Separate component, so only the countdown re-renders every second (not the form/video)
+const BootcampCountdown = () => {
+  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
+  const hasStarted = timeLeft.totalSeconds === 0;
+
+  useEffect(() => {
+    if (hasStarted) return undefined;
+    const timer = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
+    return () => clearInterval(timer);
+  }, [hasStarted]);
+
+  if (hasStarted) {
+    return (
+      <p className="bootcamp_pg_countdown_started">The bootcamp has started!</p>
+    );
+  }
+
+  return (
+    <div className="bootcamp_pg_countdown">
+      <p className="bootcamp_pg_countdown_label">
+        <IconCalendar />
+        <span>Starts on {BOOTCAMP_DATE}, 10:30 AM IST</span>
+      </p>
+      <div
+        className="bootcamp_pg_countdown_grid"
+        role="timer"
+        aria-label="Time left until the bootcamp starts"
+      >
+        {timeLeft.units.map(({ label, value }) => (
+          <div key={label} className="bootcamp_pg_countdown_box">
+            <span className="bootcamp_pg_countdown_value">
+              {String(value).padStart(2, "0")}
+            </span>
+            <span className="bootcamp_pg_countdown_unit">{label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 const BootCamp = () => {
   const { pay, loading: payLoading } = useRazorpay();
@@ -348,6 +405,8 @@ const BootCamp = () => {
                 Solver Series Bootcamp.
               </span>
             </h1>
+
+            <BootcampCountdown />
 
             <p className="bootcamp_pg_intro">
               Knowing AI tools is just the beginning. Build the muscle to think, create, and solve problems with AI—and accelerate your business or career.
@@ -646,29 +705,13 @@ const BootCamp = () => {
 
                   <div className="bootcamp_pg_mentor_body">
                     <p className="bootcamp_pg_mentor_text">
-                      <b>Is</b> a serial entrepreneur and business leader with over a decade of
-                      experience building technology-driven ventures. As Founder of UPSKLD,
-                      she leads an AI capacity-development platform for the non-technical
-                      segment, offering online courses, bootcamps, and institutional
-                      partnerships.
+                      <b>Ashlesha</b> is a Chartered Accountant, certified Social Auditor and a founding team member at Impactree Data Technologies. She has worked closely with start-ups on due diligence, audits and investor relations, and has set up finance systems that let small teams run clean books, meet compliance deadlines and answer investor questions with confidence. At Impactree, her work spans 80+ organisations across India, MENA and South-East Asia.
                     </p>
                     <p className="bootcamp_pg_mentor_text">
-                      <b>Her</b> entrepreneurial journey spans drone technology, operational
-                      intelligence, and social impact. She also serves as an Independent
-                      Director at Autoline Industries Ltd. and leads the Impactree
-                      Foundation, supporting over 1,000 rural women entrepreneurs across
-                      India.
+                      <b>Her</b>view is simple: accounting is rule-based and self-checking, so it is one of the easiest functions to automate with AI. In this bootcamp she shows how, live.
                     </p>
-                    <p className="bootcamp_pg_mentor_text">
-                      <b>She</b> has been recognised by the President of India as one of the Top 10
-                      Women Entrepreneurs Transforming India and has spoken at the United
-                      Nations, the World Economic Forum, and the G20.
-                    </p>
-                    <p className="bootcamp_pg_mentor_text mb-0">
-                      <b>In</b> every UPSKLD course, she brings practical, boardroom-to-ground
-                      experience to help non-technical professionals learn and apply AI with
-                      confidence.
-                    </p>
+               
+                 
                   </div>
                 </div>
               </div>
@@ -724,17 +767,17 @@ const BootCamp = () => {
                     />
                   </div>
 
-                  <div className="bootcamp_pg_mentor_note">
+                  {/* <div className="bootcamp_pg_mentor_note">
                     <div className="bootcamp_pg_mentor_note_label">
                       <IconStar />
                       <span>What to expect</span>
                     </div>
                     <p className="bootcamp_pg_mentor_note_text">
-                      See how <strong>Mrs. Rajashri Sai</strong> breaks down
+                      See how <strong>Mrs.Ashlesha</strong> breaks down
                       real-world AI workflows in plain language—designed for{" "}
                       <strong>students, professionals, and business owners</strong>.
                     </p>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </div>
