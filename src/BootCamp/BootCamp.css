@@ -1060,22 +1060,24 @@
   background-color: #ffffff;
 }
 
+/* 9:16 portrait video: full video, no crop */
 .bootcamp_pg_mentor_video_wrap {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  max-width: 360px;
+  aspect-ratio: 9 / 16;
   border-radius: 14px;
   overflow: hidden;
   background-color: #0f0a2a;
   border: 1px solid #d4c2fa;
   box-shadow: 0 12px 28px rgba(64, 21, 159, 0.14);
-  margin-bottom: 18px;
+  margin: 0 auto;
 }
 
 .bootcamp_pg_mentor_video {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
   background-color: #0f0a2a;
 }
 

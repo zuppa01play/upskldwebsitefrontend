@@ -7,8 +7,7 @@ import { toast } from "react-toastify";
 import useRazorpay from "../hooks/useRazorpay";
 import "./BootCamp.css";
 import RajadhriImage from "./Aslesha.png";
-import bootcampVideo from "../POPUP/PopupVideo/upskld_ai_bootcamp.mp4";
-import bootcampVideoReleaseTwo from "../POPUP/PopupVideo/upskld_ai_bootcamp1.mp4";               
+import bootcampVideo from "./Aslesha.mp4";
 
 // localhost-la irundha local backend, production-la same domain (/api)
 const API_BASE =
@@ -83,9 +82,7 @@ const learnPoints = [
 
 const mentorTags = [
   "Chartered Accountant",
-  "Social Auditor",
-  // "Workflow Automation",
-  // "Executive & Student Mentorship",
+
 ];
 
 const videoHighlights = [
@@ -226,7 +223,6 @@ const BootCamp = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState("");
-  const [bootcampVideoRelease, setBootcampVideoRelease] = useState(1);
   const mentorVideoRef = useRef(null);
 
   // React does not reliably write `muted` to the DOM, so set it directly for reliable autoplay
@@ -686,9 +682,12 @@ const BootCamp = () => {
                     />
                     <div className="bootcamp_pg_mentor_identity">
                       <h3 className="bootcamp_pg_mentor_name">{TRAINER}</h3>
-                     
+                  
+                     <p className="bootcamp_pg_mentor_role">Director of operations and finance Impactree group</p>
+                 
                     </div>
                   </div>
+
 
                   <ul
                     className="bootcamp_pg_mentor_tags"
@@ -724,14 +723,6 @@ const BootCamp = () => {
                     <h3 className="bootcamp_pg_mentor_video_title">
                       Inside the Upskld AI Bootcamp
                     </h3>
-                    <p
-                      className="bootcamp_pg_mentor_video_progress"
-                      aria-live="polite"
-                    >
-                      {bootcampVideoRelease === 1
-                        ? "Part 1 of 2 · Part 2 plays after this video."
-                        : "Part 2 of 2"}
-                    </p>
                   </div>
 
                   <ul
@@ -749,19 +740,14 @@ const BootCamp = () => {
                     <video
                       ref={setMentorVideoRef}
                       className="bootcamp_pg_mentor_video"
-                      src={
-                        bootcampVideoRelease === 1
-                          ? bootcampVideo
-                          : bootcampVideoReleaseTwo
-                      }
+                      src={bootcampVideo}
                       autoPlay
                       muted
                       playsInline
                       controls
                       preload="metadata"
                       onCanPlay={tryPlayMentorVideo}
-                      onEnded={() => setBootcampVideoRelease(2)}
-                      aria-label={`Upskld AI Bootcamp video release ${bootcampVideoRelease}`}
+                      aria-label="Upskld AI Bootcamp preview video"
                     />
                   </div>
 
