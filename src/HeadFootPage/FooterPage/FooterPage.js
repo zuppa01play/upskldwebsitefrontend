@@ -325,7 +325,16 @@ const FooterPage = ({ activeIndex = 0 }) => {
           <div key={activeIndex} className="upskld_footer_pg_bar_text">
             <p className="upskld_footer_pg_bar_title">{PROGRAM.name}</p>
           </div>
-
+    <div className="upskld_footer_pg_bar_actions">
+            <button
+              type="button"
+              className="upskld_footer_pg_bar_enroll"
+              tabIndex={barVisible ? 0 : -1}
+              onClick={handleEnrollClick}
+            >
+          Free Bootcamp 
+            </button>
+          </div>
           <div className="upskld_footer_pg_bar_actions">
             <button
               type="button"

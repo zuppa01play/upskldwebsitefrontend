@@ -8,7 +8,7 @@ import useRazorpay from "../hooks/useRazorpay";
 import "./BootCamp.css";
 import RajadhriImage from "./Aslesha.png";
 import bootcampVideo from "../POPUP/PopupVideo/upskld_ai_bootcamp.mp4";
-import bootcampVideoReleaseTwo from "../POPUP/PopupVideo/upskld_ai_bootcamp1.mp4";
+import bootcampVideoReleaseTwo from "../POPUP/PopupVideo/upskld_ai_bootcamp1.mp4";               
 
 // localhost-la irundha local backend, production-la same domain (/api)
 const API_BASE =
@@ -27,8 +27,8 @@ const TRAINER = "Mrs.Ashlesha";
 const VENUE = "Zoom Meeting";
 
 // 18 December 2026 12:00 AM IST-la irundhu slot closed
-const SLOT_CLOSE_AT = new Date("2026-12-18T00:00:00+05:30");
-const SLOT_CLOSE_DATE = "18 December 2026";
+const SLOT_CLOSE_AT = new Date("2026-12-19T10:30:00+05:30");
+const SLOT_CLOSE_DATE = "19 December 2026";
 
 // Countdown target: 19 December 2026, 10:30 AM IST
 const BOOTCAMP_START_AT = new Date("2026-12-19T10:30:00+05:30");
