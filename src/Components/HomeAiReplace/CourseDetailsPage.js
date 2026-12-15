@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { toast } from "react-toastify";
 import courses from "./courseData";
 import useRazorpay from "../../hooks/useRazorpay";
+import Contact from "./Contact";
 import "./CourseDetailsPage.css";
 
 const API_BASE =
@@ -35,6 +36,7 @@ const CourseDetailsPage = () => {
   const [details, setDetails] = useState({ name: "", email: "", phone: "", city: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [pendingPayment, setPendingPayment] = useState(null);
+  const [isContactOpen, setIsContactOpen] = useState(false);
 
   if (!course) return <Navigate to="/#courses" replace />;
 
@@ -303,11 +305,24 @@ const CourseDetailsPage = () => {
             </div>
           </section>
 
+          <div className="contact_pg_cta">
+            <span className="contact_pg_cta_text">Want a custom discount on this course?</span>
+            <button
+              type="button"
+              className="contact_pg_cta_btn"
+              onClick={() => setIsContactOpen(true)}
+            >
+              Contact us
+            </button>
+          </div>
+
           <section className="course_details_pg_curriculum" aria-labelledby="course-details-curriculum">
             <div className="course_details_pg_section_head">
               <h2 id="course-details-curriculum">Course modules</h2>
               <p>Explore what you’ll learn at each level.</p>
             </div>
+
+
 
             {course.tiers
               .filter((tier) => tier.modules && tier.modules.length > 0)
@@ -343,6 +358,10 @@ const CourseDetailsPage = () => {
           </section>
         </div>
       </main>
+
+      {isContactOpen && (
+        <Contact course={course.title} onClose={() => setIsContactOpen(false)} />
+      )}
 
       {enrollment && (
         <div className="course_enroll_modal_backdrop">

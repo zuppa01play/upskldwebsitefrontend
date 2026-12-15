@@ -1,0 +1,297 @@
+/* ---------- Discount row on the course details page ---------- */
+.contact_pg_cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 28px 0;
+  padding: 18px 20px;
+  background-color: #f5f2ff;
+  border: 1px solid #e4dcfb;
+  border-radius: 14px;
+}
+
+.contact_pg_cta_text {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #0f0a2a;
+}
+
+.contact_pg_cta_btn,
+.contact_pg_submit {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(100deg, #40159f, #7a1fc4);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact_pg_cta_btn {
+  min-height: 44px;
+  padding: 10px 22px;
+}
+
+.contact_pg_cta_btn:hover,
+.contact_pg_submit:hover:not(:disabled) {
+  opacity: 0.94;
+  box-shadow: 0 8px 18px rgba(64, 21, 159, 0.25);
+}
+
+/* ---------- Popup ---------- */
+.contact_pg_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: rgba(15, 10, 42, 0.6);
+  font-family: 'Manrope', sans-serif;
+  animation: contact_pg_fade_in 0.22s ease both;
+}
+
+.contact_pg_overlay *,
+.contact_pg_overlay *::before,
+.contact_pg_overlay *::after {
+  box-sizing: border-box;
+}
+
+.contact_pg_overlay_out {
+  animation: contact_pg_fade_out 0.22s ease both;
+}
+
+/* margin auto: centre-la irukkum, small screen-la top cut aagaadhu */
+.contact_pg_dialog {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 30px 28px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(15, 10, 42, 0.3);
+  animation: contact_pg_slide_up 0.26s ease both;
+}
+
+.contact_pg_close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #40159f;
+  background-color: #f5f2ff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.contact_pg_close:hover {
+  background-color: #e4dcfb;
+}
+
+.contact_pg_head {
+  margin-bottom: 20px;
+  padding-right: 40px;
+}
+
+.contact_pg_title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0f0a2a;
+  outline: none;
+}
+
+.contact_pg_subtitle {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #5d5978;
+  overflow-wrap: anywhere;
+}
+
+.contact_pg_course {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #40159f;
+  background-color: #f5f2ff;
+  border-radius: 8px;
+}
+
+.contact_pg_form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact_pg_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact_pg_label {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #3d3957;
+}
+
+.contact_pg_req {
+  margin-left: 2px;
+  color: #dc2626;
+}
+
+.contact_pg_input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 16px; /* 16px stops iOS zoom on focus */
+  line-height: 1.5;
+  color: #0f0a2a;
+  background-color: #faf8ff;
+  border: 1.5px solid #e2e0ee;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea.contact_pg_input {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.contact_pg_input::placeholder {
+  color: #8a86a0;
+}
+
+.contact_pg_input:focus {
+  background-color: #ffffff;
+  border-color: #7a1fc4;
+  box-shadow: 0 0 0 4px rgba(122, 31, 196, 0.12);
+}
+
+.contact_pg_input_error {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.contact_pg_error {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #dc2626;
+}
+
+.contact_pg_consent {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #5d5978;
+}
+
+.contact_pg_consent a {
+  font-weight: 700;
+  color: #40159f;
+  text-decoration: underline;
+}
+
+.contact_pg_submit {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 20px;
+}
+
+.contact_pg_submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact_pg_cta_btn:focus-visible,
+.contact_pg_submit:focus-visible,
+.contact_pg_close:focus-visible,
+.contact_pg_consent a:focus-visible {
+  outline: 3px solid rgba(122, 31, 196, 0.45);
+  outline-offset: 2px;
+}
+
+/* ---------- Thank you ---------- */
+.contact_pg_success {
+  padding: 18px 0 0;
+  text-align: center;
+}
+
+.contact_pg_success_icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: #40159f;
+  background-color: #ede9fe;
+  border-radius: 50%;
+}
+
+.contact_pg_success .contact_pg_submit {
+  margin-top: 24px;
+}
+
+@keyframes contact_pg_fade_in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes contact_pg_fade_out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes contact_pg_slide_up {
+  from { transform: translateY(18px); }
+  to { transform: none; }
+}
+
+@media (max-width: 480px) {
+  .contact_pg_overlay {
+    padding: 12px;
+  }
+
+  .contact_pg_dialog {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .contact_pg_title {
+    font-size: 21px;
+  }
+
+  .contact_pg_cta_btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact_pg_overlay,
+  .contact_pg_dialog {
+    animation: none;
+  }
+}
