@@ -8,6 +8,7 @@ import useRazorpay from "../hooks/useRazorpay";
 import "./BootCamp.css";
 import RajadhriImage from "./Aslesha.png";
 import bootcampVideo from "./Aslesha.mp4";
+import bootcampvideotwo from "./AsleshaTwo.mp4";
 
 // localhost-la irundha local backend, production-la same domain (/api)
 const API_BASE =
@@ -90,6 +91,9 @@ const videoHighlights = [
   "Zero Coding Needed",
   "Practical AI Workflows",
 ];
+
+// intha order-la videos play aagum
+const MENTOR_VIDEOS = [bootcampVideo, bootcampvideotwo];
 
 const validationSchema = Yup.object().shape({
   fullName: Yup.string()
@@ -224,6 +228,7 @@ const BootCamp = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState("");
   const mentorVideoRef = useRef(null);
+  const [videoIndex, setVideoIndex] = useState(0);
 
   // React does not reliably write `muted` to the DOM, so set it directly for reliable autoplay
   const setMentorVideoRef = useCallback((node) => {
@@ -242,6 +247,11 @@ const BootCamp = () => {
     const p = video.play();
     if (p && p.catch) p.catch(() => {});
   }, []);
+
+  // current video mudinja next video-ku maaru; last video-la stop aagum
+  const handleVideoEnded = () => {
+    setVideoIndex((prev) => Math.min(prev + 1, MENTOR_VIDEOS.length - 1));
+  };
 
   // slot closed aana notice red-ah maaridum
   const isSlotClosed = new Date() >= SLOT_CLOSE_AT;
@@ -740,13 +750,14 @@ const BootCamp = () => {
                     <video
                       ref={setMentorVideoRef}
                       className="bootcamp_pg_mentor_video"
-                      src={bootcampVideo}
+                      src={MENTOR_VIDEOS[videoIndex]}
                       autoPlay
                       muted
                       playsInline
                       controls
                       preload="metadata"
                       onCanPlay={tryPlayMentorVideo}
+                      onEnded={handleVideoEnded}
                       aria-label="Upskld AI Bootcamp preview video"
                     />
                   </div>
