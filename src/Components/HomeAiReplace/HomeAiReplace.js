@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { track } from "../../analytics";
 import { Link } from "react-router-dom";
 import "./HomeAiReplace.css";
 import courses from "./courseData";
