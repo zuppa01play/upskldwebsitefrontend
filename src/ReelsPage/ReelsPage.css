@@ -38,6 +38,7 @@
   flex: 1;
   min-width: 0;
   overflow: hidden;
+  /* room so card shadows are not clipped */
   padding: 8px 0 16px;
 }
 
@@ -71,7 +72,7 @@
   flex-direction: column;
   gap: 14px;
   padding: 12px;
-  background: #9900ff2f;
+  background: #fff;
   border-radius: 18px;
   box-shadow: 0 8px 24px rgba(64, 21, 159, 0.12);
 }
@@ -80,11 +81,12 @@
 .upskld_reels_pg_video_box {
   position: relative;
   width: 100%;
-  aspect-ratio: 5 / 5;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #ff00f2;
+  background: #0f0a2a;
   border-radius: 12px;
-   isolation: isolate;
+  /* keeps rounded corners clipping the video on Safari */
+  isolation: isolate;
   transform: translateZ(0);
 }
 

@@ -4,6 +4,7 @@ import "./HomePage.css";
 import "./HomePageSlider.css";
 import "./HomePageSliderFade.css";
 import "./HomePageCountdown.css";
+// import "./HomePageBootcampBtn.css";
 import { openBookingModal, selectBusiness } from "../Openbookingmodal";
 import { Helmet } from "react-helmet-async";
 
@@ -53,8 +54,9 @@ const content = [
 
     bootcamp: {
       label: "AI Bootcamp starts on",
-      date: "05-12-2026",
-      start: "2026-12-05T00:00:00+05:30",
+      date: "19-12-2026, 10:30 AM IST",
+      start: "2026-12-19T10:30:00+05:30",
+      btn: "Join the Bootcamp",
     },
     images: [
       smallbusinessImgOne,
@@ -228,7 +230,7 @@ const isSameTime = (a, b) =>
     a.hours === b.hours &&
     a.minutes === b.minutes);
 
-const BootcampCountdown = ({  date, start, onClick }) => {
+const BootcampCountdown = ({ label, date, start, btn, tabIndex, onClick }) => {
   const targetMs = new Date(start).getTime();
 
   // Start as null so the server-rendered HTML and the first browser render
@@ -256,37 +258,54 @@ const BootcampCountdown = ({  date, start, onClick }) => {
   if (!timeLeft) return null;
 
   return (
-    <div
-      className="impac_home_pg_boot impac_home_pg_reveal"
-      style={{ "--d": "40ms" }}
-      role="timer"
-      aria-label={` ${date}. ${timeLeft.days} days ${timeLeft.hours} hours ${timeLeft.minutes} minutes left.`}
-    >
-      <div className="impac_home_pg_boot_head">
-        <span className="impac_home_pg_boot_pulse" aria-hidden="true"></span>
+    <>
+      <div
+        className="impac_home_pg_boot impac_home_pg_reveal"
+        style={{ "--d": "40ms" }}
+        role="timer"
+        aria-label={`${label} ${date}. ${timeLeft.days} days ${timeLeft.hours} hours ${timeLeft.minutes} minutes left.`}
+      >
+        <div className="impac_home_pg_boot_head">
+          <span className="impac_home_pg_boot_pulse" aria-hidden="true"></span>
        
-        <strong className="impac_home_pg_boot_date">{date}</strong>
+          <strong className="impac_home_pg_boot_date">{date}</strong>
+        </div>
+
+        <div className="impac_home_pg_boot_timer" aria-hidden="true">
+          <div className="impac_home_pg_boot_unit">
+            <span className="impac_home_pg_boot_num">{pad(timeLeft.days)}</span>
+            <span className="impac_home_pg_boot_unit_label">Days</span>
+          </div>
+          <span className="impac_home_pg_boot_sep">:</span>
+          <div className="impac_home_pg_boot_unit">
+            <span className="impac_home_pg_boot_num">{pad(timeLeft.hours)}</span>
+            <span className="impac_home_pg_boot_unit_label">Hours</span>
+          </div>
+          <span className="impac_home_pg_boot_sep">:</span>
+          <div className="impac_home_pg_boot_unit">
+            <span className="impac_home_pg_boot_num">
+              {pad(timeLeft.minutes)}
+            </span>
+            <span className="impac_home_pg_boot_unit_label">Minutes</span>
+          </div>
+        </div>
       </div>
 
-      <div className="impac_home_pg_boot_timer" aria-hidden="true">
-        <div className="impac_home_pg_boot_unit">
-          <span className="impac_home_pg_boot_num">{pad(timeLeft.days)}</span>
-          <span className="impac_home_pg_boot_unit_label">Days</span>
-        </div>
-        <span className="impac_home_pg_boot_sep">:</span>
-        <div className="impac_home_pg_boot_unit">
-          <span className="impac_home_pg_boot_num">{pad(timeLeft.hours)}</span>
-          <span className="impac_home_pg_boot_unit_label">Hours</span>
-        </div>
-        <span className="impac_home_pg_boot_sep">:</span>
-        <div className="impac_home_pg_boot_unit">
-          <span className="impac_home_pg_boot_num">
-            {pad(timeLeft.minutes)}
-          </span>
-          <span className="impac_home_pg_boot_unit_label">Minutes</span>
-        </div>
+      <div
+        className="impac_home_pg_boot_cta impac_home_pg_reveal"
+        style={{ "--d": "60ms" }}
+      >
+        <button
+          type="button"
+          tabIndex={tabIndex}
+          className="impac_home_pg_boot_btn"
+          onClick={onClick}
+        >
+          <span>{btn}</span>
+          <ArrowIcon />
+        </button>
       </div>
-    </div>
+    </>
   );
 };
 
@@ -469,6 +488,8 @@ const HomePage = ({ activeIndex = 0 }) => {
                     label={item.bootcamp.label}
                     date={item.bootcamp.date}
                     start={item.bootcamp.start}
+                    btn={item.bootcamp.btn}
+                    tabIndex={tab}
                   />
                 )}
 

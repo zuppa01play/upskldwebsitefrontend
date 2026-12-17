@@ -134,9 +134,9 @@ const ReelsPage = () => {
                       onLoadedData={() => handleLoadedData(i)}
                     />
                   </div>
-                  {/* <a className="upskld_reels_pg_book" href={BOOK_LINK}>
+                  <a className="upskld_reels_pg_book" href={BOOK_LINK}>
                     Book for a free session
-                  </a> */}
+                  </a>
                 </article>
               ))}
             </div>
