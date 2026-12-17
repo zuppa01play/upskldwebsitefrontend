@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { track } from "../../analytics";
 import "./HomeHelpingPeople.css";
 import   openBookingModal  from "../Openbookingmodal"
 
@@ -189,7 +190,10 @@ const HomeHelpingPeople = ({ activeIndex = 0 }) => {
               <button
                 type="button"
                 className="impac_helping_pg_btn"
-               onClick={openBookingModal}
+                onClick={() => {
+                  track("bootcamp_register_click", { cta_location: "helping_people" });
+                  openBookingModal();
+                }}
               >
                 <span>Book a free session</span>
                 <ArrowIcon />

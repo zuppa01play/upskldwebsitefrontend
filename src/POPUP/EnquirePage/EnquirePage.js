@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "../../analytics";
 import { createPortal } from "react-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -131,6 +132,7 @@ const EnquirePage = ({ activeIndex = 0 }) => {
         }
 
         if (res.ok && data && data.success) {
+          track("generate_lead", { lead_type: "enquiry" });
           toast.success("Enquiry sent! We'll get back to you shortly.");
           setIsSubmitted(true);
           resetForm();

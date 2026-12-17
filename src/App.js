@@ -20,10 +20,10 @@ import { useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import PrivacyPolicy from "./HeadFootPage/PrivacyPolicy/PrivacyPolicy";
 import TermsAndConditions from "./HeadFootPage/TermsAndConditions/TermsAndConditions";
-
 import PageNotFound from "./Components/PageNotFound/PageNotFound";
 import BootCamp from "./BootCamp/BootCamp";
 import BootCampAdmin from "./BootCampAdmin/BootCampAdmin";
+
 
 // intha pages-la intro video popup vara koodaathu
 const POPUP_VIDEO_HIDDEN_PATHS = [
@@ -38,6 +38,9 @@ function HomeContent({ activeIndex }) {
     <>
       <HomePage activeIndex={activeIndex} />
       <HomePhilosophyPage />
+ 
+      <br />
+      <br />
       <HomeAiPage activeIndex={activeIndex} />
       <br />
       <HomeAiReplace />

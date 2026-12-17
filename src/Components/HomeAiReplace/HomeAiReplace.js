@@ -177,6 +177,7 @@ const HomeAiReplace = () => {
             );
           })}
         </div>
+
       </div>
     </section>
   );

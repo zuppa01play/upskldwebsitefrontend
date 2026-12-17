@@ -1,4 +1,7 @@
+
+
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "../analytics";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import axios from "axios";
@@ -310,6 +313,7 @@ const BootCamp = () => {
     try {
       const res = await axios.post(`${API_BASE}/api/bootcamp-register`, payload);
       registrationId = res.data.id;
+      track("generate_lead", { lead_type: "bootcamp" });
     } catch (error) {
       toast.error(
         error.response?.data?.message || "Could not save your details. Please try again."

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { track } from "../../analytics";
 import { Link, useNavigate } from "react-router-dom";
 import "./FooterPage.css";
 
@@ -340,7 +341,14 @@ const FooterPage = ({ activeIndex = 0 }) => {
               type="button"
               className="upskld_footer_pg_bar_enroll"
               tabIndex={barVisible ? 0 : -1}
-              onClick={handleEnrollClick}
+              onClick={() => {
+                track("buy_click", {
+                  course_id: "AiSection",
+                  course_name: PROGRAM.name,
+                  cta_location: "sticky_bar",
+                });
+                handleEnrollClick();
+              }}
             >
               Enroll now
             </button>

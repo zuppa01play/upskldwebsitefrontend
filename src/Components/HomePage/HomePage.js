@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { track } from "../../analytics";
 import "./HomePage.css";
 import "./HomePageSlider.css";
 import "./HomePageSliderFade.css";
@@ -547,7 +548,10 @@ const HomePage = ({ activeIndex = 0 }) => {
                     type="button"
                     tabIndex={tab}
                     className="impac_home_pg_btn_primary"
-                    onClick={openBookingModal}
+                    onClick={() => {
+                      track("bootcamp_register_click", { cta_location: "hero" });
+                      openBookingModal();
+                    }}
                   >
                     <span>{item.primaryBtn}</span>
                     <ArrowIcon />
