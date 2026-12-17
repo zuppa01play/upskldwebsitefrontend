@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { track } from "../../analytics";
 import "./HomeAiPage.css";
 import { openBookingModal, SELECT_BUSINESS_EVENT } from "../Openbookingmodal";
 import HomeUpSkldjourney from "../Homeupskldjourney/Homeupskldjourney";
@@ -661,7 +662,10 @@ const BusinessTypeView = ({ instant }) => {
                 <button
                   type="button"
                   className="impac_ai_home_pg_btn_primary"
-                  onClick={openBookingModal}
+                  onClick={() => {
+                    track("bootcamp_register_click", { cta_location: "ai_section" });
+                    openBookingModal();
+                  }}
                 >
                   Book a free session
                 </button>

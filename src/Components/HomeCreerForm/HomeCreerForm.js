@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "../../analytics";
 import { createPortal } from "react-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -90,6 +91,7 @@ const HomeCreerForm = () => {
         }
 
         if (res.ok && data && data.success) {
+          track("generate_lead", { lead_type: "enquiry" });
           markDismissed();
           toast.success("Submitted successfully! We'll reach out shortly.");
           setIsSubmitted(true);

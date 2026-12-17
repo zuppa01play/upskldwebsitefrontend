@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { track } from "../../analytics";
 import { useNavigate, useLocation } from "react-router-dom";
 import "./HeaderPage.css";
 import HeaderLogo from "./headerLogo.webp";
@@ -188,7 +189,10 @@ const HeaderPage = ({ activeIndex = 0, onTabChange = () => {} }) => {
           <button
             type="button"
             className="upskld_heade_pg_book_btn"
-            onClick={openBookingModal}
+            onClick={() => {
+              track("bootcamp_register_click", { cta_location: "header" });
+              openBookingModal();
+            }}
           >
             Book a free session
           </button>
@@ -257,6 +261,7 @@ const HeaderPage = ({ activeIndex = 0, onTabChange = () => {} }) => {
             tabIndex={isMenuOpen ? 0 : -1}
             className="upskld_heade_pg_mobile_book_btn"
             onClick={() => {
+              track("bootcamp_register_click", { cta_location: "header" });
               closeMenu();
               openBookingModal();
             }}

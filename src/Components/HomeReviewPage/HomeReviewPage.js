@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import { track } from "../../analytics";
 import "./HomeReviewPage.css";
 import { openBookingModal } from "../Openbookingmodal";
 
@@ -300,7 +301,10 @@ const HomeReviewPage = ({ activeIndex = 0 }) => {
             type="button"
             className="home_review_pg_cta home_review_pg_reveal"
             style={{ "--d": "360ms" }}
-            onClick={openBookingModal}
+            onClick={() => {
+              track("bootcamp_register_click", { cta_location: "reviews" });
+              openBookingModal();
+            }}
           >
             Book a free session
           </button>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { track } from "../../analytics";
 import "./HomeAiReplace.css";
 import { openBookingModal } from "../Openbookingmodal";
 
@@ -436,7 +437,14 @@ const HomeAiReplace = ({ activeIndex = 0 }) => {
                       type="button"
                       className="home_course_ho_pg_enroll"
                       disabled={!course.open}
-                      onClick={openBookingModal}
+                      onClick={() => {
+                        track("buy_click", {
+                          course_id: course.id || "AiSection",
+                          course_name: course.title,
+                          cta_location: "course_card",
+                        });
+                        openBookingModal();
+                      }}
                     >
                       Enroll
                     </button>
@@ -453,7 +461,10 @@ const HomeAiReplace = ({ activeIndex = 0 }) => {
             <button
               type="button"
               className="home_course_ho_pg_cta_btn"
-              onClick={openBookingModal}
+              onClick={() => {
+                track("bootcamp_register_click", { cta_location: "course_card" });
+                openBookingModal();
+              }}
             >
               <span>Book a free session</span>
               <ArrowIcon />

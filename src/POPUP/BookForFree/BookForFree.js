@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "../../analytics";
 import { createPortal } from "react-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -107,6 +108,7 @@ const BookForFree = ({ activeIndex = 0 }) => {
         );
 
         if (res.data && res.data.success) {
+          track("generate_lead", { lead_type: "bootcamp" });
           markPopupDismissed();
           toast.success("Submitted successfully! We'll reach out shortly.");
           setIsSubmitted(true);
